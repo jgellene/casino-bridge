@@ -1,0 +1,19 @@
+[package]
+name = "casino-bridge"
+version = "0.2.1"
+edition = "2024"
+
+[dependencies]
+casino-core = { path = "../casino-core" }
+casino-storage = { path = "../casino-storage" }
+casino-polygon = { path = "../casino-polygon" }
+casino-analytics = { path = "../casino-analytics" }
+# casino-candles = { path = "../casino-candles" }
+polars = { workspace = true }
+serde = { workspace = true }
+async-trait = { workspace = true }
+tokio = { workspace = true }
+
+[features]
+debug = ["casino-core/debug", "casino-storage/debug", "casino-polygon/debug"]
+verbose = ["casino-core/verbose", "casino-storage/verbose", "casino-polygon/verbose"]
