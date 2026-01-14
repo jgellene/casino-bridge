@@ -575,7 +575,7 @@ impl DatasetAction for VolatilityTableExAction {
     }
     fn create_and_save(&self) -> CBResult<DataFrame> {
         let watchlist = casino_core::watchlist::Watchlist::TopDollar;
-        let factory = VolMetricsFactoryEx::create(Some(watchlist), 200);
+        let factory = VolMetricsFactoryEx::create(Some(&watchlist), 200);
         let df = factory.create_dataframe()
             .map_err(|e| {
             CBError::Other(format!(
@@ -589,7 +589,7 @@ impl DatasetAction for VolatilityTableExAction {
 
     fn load_from_file(&self) -> CBResult<DataFrame> {
         let watchlist = casino_core::watchlist::Watchlist::TopDollar;
-        let factory = VolMetricsFactoryEx::create(Some(watchlist), 200);
+        let factory = VolMetricsFactoryEx::create(Some(&watchlist), 200);
         let parquet_path = factory.parquet_file_path();
         {
             use std::fs::File;
@@ -619,7 +619,7 @@ impl DatasetAction for VolatilityTableExAction {
 
     fn get_factory(&self) -> Option<Box<dyn DatasetFactory>> {
         let watchlist = casino_core::watchlist::Watchlist::TopDollar;
-        let factory = VolMetricsFactoryEx::create(Some(watchlist), 200);
+        let factory = VolMetricsFactoryEx::create(Some(&watchlist), 200);
         Some(Box::new(factory))
     }
 }
@@ -635,21 +635,21 @@ impl DatasetAction for CorrelationTableTopDollarAction {
     fn create_and_save(&self) -> CBResult<DataFrame> {
         let watchlist = casino_core::watchlist::Watchlist::TopDollar;
         let factory =
-            CorrelationTableFactory::default_from_watchlist(watchlist);
+            CorrelationTableFactory::default_from_watchlist(&watchlist);
         factory.create_and_save().map_err(|e| e.into())
     }
 
     fn load_from_file(&self) -> CBResult<DataFrame> {
         let watchlist = casino_core::watchlist::Watchlist::TopDollar;
         let factory =
-            CorrelationTableFactory::default_from_watchlist(watchlist);
+            CorrelationTableFactory::default_from_watchlist(&watchlist);
         factory.read_dataframe().map_err(|e| e.into())
     }
 
     fn get_factory(&self) -> Option<Box<dyn DatasetFactory>> {
         let watchlist = casino_core::watchlist::Watchlist::TopDollar;
         let factory =
-            CorrelationTableFactory::default_from_watchlist(watchlist);
+            CorrelationTableFactory::default_from_watchlist(&watchlist);
         Some(Box::new(factory))
     }
 }
@@ -665,21 +665,21 @@ impl DatasetAction for CorrelationTableOpportunitiesAction {
     fn create_and_save(&self) -> CBResult<DataFrame> {
         let watchlist = casino_core::watchlist::opportunities_watchlist();
         let factory =
-            CorrelationTableFactory::default_from_watchlist(watchlist);
+            CorrelationTableFactory::default_from_watchlist(&watchlist);
         factory.create_and_save().map_err(|e| e.into())
     }
 
     fn load_from_file(&self) -> CBResult<DataFrame> {
         let watchlist =casino_core::watchlist::opportunities_watchlist();
         let factory =
-            CorrelationTableFactory::default_from_watchlist(watchlist);
+            CorrelationTableFactory::default_from_watchlist(&watchlist);
         factory.read_dataframe().map_err(|e| e.into())
     }
 
     fn get_factory(&self) -> Option<Box<dyn DatasetFactory>> {
         let watchlist = casino_core::watchlist::opportunities_watchlist();
         let factory =
-            CorrelationTableFactory::default_from_watchlist(watchlist);
+            CorrelationTableFactory::default_from_watchlist(&watchlist);
         Some(Box::new(factory))
     }
 }
