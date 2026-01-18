@@ -31,6 +31,8 @@ pub enum StdDatasetType {
     BaseAggregateData,
     /// Represents top dollar aggregate data dataset.
     TopDollarAggregateData,
+    /// Represents top dollar recent aggregate data dataset.
+    TopDollarRecentAggregateData,
     /// Represents SPY dataset.
     Spy,
     /// Represents a single ticker dataset.
@@ -68,6 +70,9 @@ impl StdDatasetType {
             }
             StdDatasetType::TopDollarAggregateData => {
                 Box::new(TopDollarAggregateDataAction)
+            }
+            StdDatasetType::TopDollarRecentAggregateData => {
+                Box::new(TopDollarRecentAggregateDataAction)
             }
             StdDatasetType::Spy => Box::new(SpyAction),
             StdDatasetType::SingleTicker(ticker) => {
@@ -434,6 +439,28 @@ impl DatasetAction for TopDollarAggregateDataAction {
 
     fn get_factory(&self) -> Option<Box<dyn DatasetFactory>> {
         Some(Box::new(TopDollarAggregateData::default()))
+    }   
+}
+/// Represents the action for the TopDollarRecentAggregateData dataset.
+#[allow(missing_copy_implementations)]
+#[derive(Debug, Clone)]
+pub struct TopDollarRecentAggregateDataAction;
+impl DatasetAction for TopDollarRecentAggregateDataAction {
+    fn name(&self) -> &'static str {
+        "TopDollarRecentAggregateData"
+    }
+    fn create_and_save(&self) -> CBResult<DataFrame> {
+        let dataset = TopDollarRecentAggregateData::default();
+        dataset.create_and_save().map_err(|e| e.into())
+    }
+
+    fn load_from_file(&self) -> CBResult<DataFrame> {
+        let dataset = TopDollarRecentAggregateData::default();
+        dataset.read_dataframe().map_err(|e| e.into())
+    }
+
+    fn get_factory(&self) -> Option<Box<dyn DatasetFactory>> {
+        Some(Box::new(TopDollarRecentAggregateData::default()))
     }   
 }
 
