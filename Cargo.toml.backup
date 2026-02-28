@@ -1,7 +1,10 @@
 [package]
 name = "casino-bridge"
-version = "0.2.4"
+version = "0.8.1"
 edition = "2024"
+
+[lib]
+doctest = false
 
 [dependencies]
 casino-core = { path = "../casino-core" }
